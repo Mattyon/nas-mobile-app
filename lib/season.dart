@@ -359,7 +359,11 @@ class _SeasonScreenState extends State<SeasonScreen> with LangAware {
             ]),
       ),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
+        // The app draws edge-to-edge (main.dart), so the last lines logical pixels sit under
+        // Android's navigation bar unless the bar's height is added; without it the end of
+        // the page could not be scrolled into view.
+        padding: EdgeInsets.fromLTRB(
+            16, 8, 16, 32 + MediaQuery.paddingOf(context).bottom),
         children: <Widget>[
           _header(context),
           if (_loading)
@@ -624,7 +628,9 @@ class EpisodeDetail extends StatelessWidget {
 
     return ListView(
       controller: controller,
-      padding: const EdgeInsets.fromLTRB(16, 0, 16, 32),
+      // useSafeArea on the sheet keeps clear of the top only; the bottom is ours.
+      padding: EdgeInsets.fromLTRB(
+          16, 0, 16, 32 + MediaQuery.paddingOf(context).bottom),
       children: <Widget>[
         if (still != null)
           ClipRRect(

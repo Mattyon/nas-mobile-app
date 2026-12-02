@@ -362,7 +362,11 @@ class _DetailScreenState extends State<DetailScreen> with LangAware {
           ),
           SliverToBoxAdapter(
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(16, 20, 16, 48),
+              // The app draws edge-to-edge (main.dart), so the last lines logical pixels sit under
+              // Android's navigation bar unless the bar's height is added; without it the end of
+              // the page could not be scrolled into view.
+              padding: EdgeInsets.fromLTRB(
+                  16, 20, 16, 48 + MediaQuery.paddingOf(context).bottom),
               child: _body(context),
             ),
           ),
